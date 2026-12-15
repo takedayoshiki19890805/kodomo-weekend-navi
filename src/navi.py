@@ -26,10 +26,15 @@ def collect(db, source):
     url = source['url']
     p = urlparse(url)
     robots = RobotFileParser()
-    robots.parse(requests.get(f'{p.scheme}://{p.netloc}/robots.txt', timeout=20, headers={'User-Agent': AGENT}).text.splitlines())
+    policy = requests.get(f'{p.scheme}://{p.netloc}/robots.txt', timeout=20, headers={'User-Agent': AGENT}, allow_redirects=False)
+    if policy.status_code != 200:
+        return 'skipped: robots unavailable'
+    robots.parse(policy.text.splitlines())
     if not robots.can_fetch(AGENT, url):
         return 'skipped: robots'
-    response = requests.get(url, timeout=20, headers={'User-Agent': AGENT})
+    response = requests.get(url, timeout=20, headers={'User-Agent': AGENT}, allow_redirects=False)
+    if response.status_code != 200:
+        return 'skipped: HTTP status ' + str(response.status_code)
     response.raise_for_status()
     soup = BeautifulSoup(response.content, 'lxml')
     for node in soup(['script', 'style', 'nav', 'footer', 'header']):

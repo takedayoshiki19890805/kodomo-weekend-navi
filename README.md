@@ -8,3 +8,10 @@ python -m src.navi demo
 python -m src.navi collect
 ```
 収集候補は未検証のため全件無効。規約・robots・URLを確認後に個別に有効化する。demo は架空データ。collect はページ本文の変更検知のみで、イベント抽出・登録は未実装。APIキー不要。
+
+## v0.2 統合試作
+- `python -m src.pipeline demo` : 架空イベントからLINE Flex JSONを生成（送信なし）。
+- `python -m src.navi collect` : 承認済みURLのみ取得。初期状態は全件無効。
+- `python -m src.pipeline extract --allow-paid --max-pages 3` : .envにOPENAI_API_KEYとOPENAI_MODELを設定した場合のみ有料抽出。変更されたページのみ対象。実API未検証。
+- `python -m src.pipeline preview` : DBから配信候補JSONを生成。
+- 取得許可・robots・詳細ページ構造を個別確認するまで承認しないこと。候補台帳は未検証。LINE送信、年齢別順位、異なるURL間の重複排除、定期実行は未実装。
