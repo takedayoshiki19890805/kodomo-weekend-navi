@@ -122,7 +122,7 @@ def messages(events, today):
             from datetime import timedelta
 
             sat = today - timedelta(days=today.weekday()) + timedelta(days=5)
-            ranked = [dict(e, start=min(d for d in e['event_dates'] if max(today, sat).isoformat() <= d <= (sat + timedelta(days=1)).isoformat())) if e.get('schedule_type') == 'selected' else e for e in ranked]
+            ranked = [dict(e, start=min(d for d in e['event_dates'] if max(today, sat).isoformat() <= d <= (sat + timedelta(days=1)).isoformat())) if e.get('schedule_type') == 'selected' else dict(e, start=max(e['start'], max(today, sat).isoformat())) for e in ranked]
         cards = [bubble(e, k) for e in ranked[:limit]]
         if cards:
             result.append({'type': 'flex', 'altText': LABELS[k], 'contents': {'type': 'carousel', 'contents': cards}})
