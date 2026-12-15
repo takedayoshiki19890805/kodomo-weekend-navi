@@ -78,15 +78,33 @@ def rank(e):
     return (e.get('status') not in ('open', 'not_required'), e.get('price') not in ('無料', '0円'), e.get('start') or '9999', e['title'])
 
 
+COLORS = {'weekend': '#B83D70', 'booking_start': '#2466B0', 'booking_end': '#A65A12', 'urgent': '#B52D36'}
+
+
 def bubble(e, group):
-    def line(text, size='sm'):
-        return {'type': 'text', 'text': str(text)[:300], 'size': size, 'wrap': True}
-    return {'type': 'bubble', 'size': 'kilo', 'body': {'type': 'box', 'layout': 'vertical', 'spacing': 'sm', 'contents': [line(LABELS[group]), line(e['title'], 'lg'), line('開催: ' + (e.get('start') or '未確認')), line('予約開始: ' + (e.get('booking_start') or '未確認')), line('予約終了: ' + (e.get('booking_end') or '未確認')), line('料金: ' + (e.get('price') or '未確認')), line('対象: ' + (e.get('age') or '未確認')), line('会場: ' + (e.get('venue') or '未確認'))]}, 'footer': {'type': 'box', 'layout': 'vertical', 'contents': [{'type': 'button', 'action': {'type': 'uri', 'label': '公式情報', 'uri': e['source_url']}}]}}
+    color = COLORS[group]
+
+    def line(text, size='sm', **extra):
+        return {'type': 'text', 'text': str(text)[:160], 'size': size, 'wrap': True, **extra}
+
+    def day(key):
+        value = e.get(key)
+        if not value:
+            return '未確認'
+        d = date.fromisoformat(value)
+        return f'{d.month}/{d.day}（{"月火水木金土日"[d.weekday()]}）'
+
+    focus = {'weekend': 'start', 'booking_start': 'booking_start', 'booking_end': 'booking_end', 'urgent': 'booking_end'}[group]
+    status = {'open': '受付中', 'not_required': '予約不要', 'upcoming': '受付前'}.get(e.get('status'), '予約状況未確認')
+    return {'type': 'bubble', 'size': 'kilo',
+            'header': {'type': 'box', 'layout': 'vertical', 'backgroundColor': color, 'paddingAll': '12px', 'contents': [line(LABELS[group], color='#FFFFFF', weight='bold'), line(day(focus), 'xl', color='#FFFFFF', weight='bold')]},
+            'body': {'type': 'box', 'layout': 'vertical', 'spacing': 'sm', 'paddingAll': '14px', 'contents': [line(e['title'], 'lg', weight='bold'), line(status, color=color, weight='bold'), line('開催：'+day('start')), line('地域：'+(e.get('city') or '未確認')), line('料金：'+(e.get('price') or '未確認')), line('対象：'+(e.get('age') or '未確認')), line('会場：'+(e.get('venue') or '未確認'))]},
+            'footer': {'type': 'box', 'layout': 'vertical', 'contents': [{'type': 'button', 'style': 'primary', 'color': color, 'height': 'sm', 'action': {'type': 'uri', 'label': '詳細を見る', 'uri': e['source_url']}}]}}
 
 
 def messages(events, today):
     groups = classify(events, today)
-    result = [{'type': 'text', 'text': 'こども週末ナビ\n' + '\n'.join(f'{LABELS[k]}: {len(groups[k])}件' for k in LIMITS) + f'\n予約受付中: {len(groups["open"])}件'}]
+    result = [{'type': 'text', 'text': 'こども週末ナビ｜おでかけ情報\n' + '\n'.join(f'{LABELS[k]}: {len(groups[k])}件' for k in LIMITS) + f'\n予約受付中: {len(groups["open"])}件'}]
     for k, limit in LIMITS.items():
         cards = [bubble(e, k) for e in sorted(groups[k], key=rank)[:limit]]
         if cards:

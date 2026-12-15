@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 import requests
 from dotenv import load_dotenv
 
+from src.demo import demo_events
 from src.navi import connect
 from src.pipeline import ROOT, messages
 
@@ -46,11 +47,7 @@ def main():
     args = parser.parse_args()
     today = datetime.now(ZoneInfo('Asia/Tokyo')).date()
     if args.demo:
-        from datetime import timedelta
-
-        events = [{'title': '【テスト】親子工作教室（架空）', 'start': (today + timedelta(days=(5-today.weekday()) % 7)).isoformat(), 'status': 'not_required', 'source_url': 'https://example.com/'}]
-        if today.weekday() == 6:
-            events[0]['start'] = today.isoformat()
+        events = demo_events(today)
     else:
         with connect(ROOT / 'data/events.sqlite3') as db:
             events = [json.loads(row[0]) for row in db.execute('SELECT payload FROM events')]
