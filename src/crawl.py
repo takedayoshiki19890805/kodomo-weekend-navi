@@ -108,7 +108,7 @@ def main():
                 print(url, 'characters:', len(body))
                 if not args.allow_paid:
                     continue
-                digest = hashlib.sha256(json.dumps([body, model, 'v0.7.1']).encode()).hexdigest()
+                digest = hashlib.sha256(json.dumps([body, model, 'v0.7.3-foundation']).encode()).hexdigest()
                 if db.execute('SELECT digest FROM extracted WHERE url=?', (url,)).fetchone() == (digest,):
                     print('Unchanged; no API call')
                     continue

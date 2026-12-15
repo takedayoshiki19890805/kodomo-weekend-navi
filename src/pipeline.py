@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 import os
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -11,6 +11,7 @@ import requests
 from dotenv import load_dotenv
 
 from src.navi import classify, connect
+from src.schedule import actual_dates
 
 ROOT = Path(__file__).resolve().parents[1]
 LIMITS = {'weekend': 10, 'booking_start': 5, 'booking_end': 5, 'urgent': 3}
@@ -81,7 +82,7 @@ def rank(e):
 COLORS = {'weekend': '#B83D70', 'booking_start': '#2466B0', 'booking_end': '#A65A12', 'urgent': '#B52D36'}
 
 
-def bubble(e, group):
+def bubble(e, group, today=None):
     color = COLORS[group]
 
     def line(text, size='sm', **extra):
@@ -100,15 +101,25 @@ def bubble(e, group):
         status = '整理券あり（詳細確認）'
     details = [line(e['title'], 'sm', weight='bold'), line(status, 'xs', color=color, weight='bold')]
     if group != 'weekend':
-        details.append(line('開催：'+day('start'), 'xs'))
+        period = day('start')
+        if e.get('end') and e['end'] != e.get('start'):
+            period += '〜' + day('end')
+        details.append(line('開催：'+period, 'xs'))
+        if e.get('schedule_type') in ('selected', 'weekly', 'unknown') and e.get('start') != e.get('end'):
+            details.append(line({'selected': '指定日開催', 'weekly': '曜日指定開催', 'unknown': '開催日要確認'}[e['schedule_type']], 'xs'))
     elif e.get('schedule_type') == 'selected':
         details.append(line('指定日開催・詳細確認', 'xs'))
     elif e.get('end') and e['end'] != e.get('start'):
         details.append(line('終了：'+day('end'), 'xs'))
     for label, key in [('地域', 'city'), ('料金', 'price'), ('対象', 'age'), ('会場', 'venue')]:
         details.append(line(label+'：'+(e.get(key) or '未確認'), 'xs'))
+    heading = day(focus)
+    if group == 'weekend' and today is not None:
+        sat = today - timedelta(days=today.weekday()) + timedelta(days=5)
+        days = actual_dates(e, max(today, sat), sat + timedelta(days=1))
+        heading = '・'.join(f'{d.month}/{d.day}（{"月火水木金土日"[d.weekday()]}）' for d in days) or heading
     return {'type': 'bubble', 'size': 'micro',
-            'header': {'type': 'box', 'layout': 'vertical', 'backgroundColor': color, 'paddingAll': '8px', 'contents': [line(LABELS[group], 'xs', color='#FFFFFF', weight='bold'), line(day(focus), 'md', color='#FFFFFF', weight='bold')]},
+            'header': {'type': 'box', 'layout': 'vertical', 'backgroundColor': color, 'paddingAll': '8px', 'contents': [line(LABELS[group], 'xs', color='#FFFFFF', weight='bold'), line(heading, 'md', color='#FFFFFF', weight='bold')]},
             'body': {'type': 'box', 'layout': 'vertical', 'spacing': 'xs', 'paddingAll': '8px', 'contents': details},
             'footer': {'type': 'box', 'layout': 'vertical', 'paddingAll': '6px', 'contents': [line('詳細を見る ›', 'xs', color=color, align='center', weight='bold', action={'type': 'uri', 'label': '詳細を見る', 'uri': e['source_url']})]}}
 
@@ -118,12 +129,7 @@ def messages(events, today):
     result = [{'type': 'text', 'text': 'こども週末ナビ｜おでかけ情報\n' + '\n'.join(f'{LABELS[k]}: {len(groups[k])}件' for k in LIMITS) + f'\n予約受付中: {len(groups["open"])}件'}]
     for k, limit in LIMITS.items():
         ranked = sorted(groups[k], key=rank)
-        if k == 'weekend':
-            from datetime import timedelta
-
-            sat = today - timedelta(days=today.weekday()) + timedelta(days=5)
-            ranked = [dict(e, start=min(d for d in e['event_dates'] if max(today, sat).isoformat() <= d <= (sat + timedelta(days=1)).isoformat())) if e.get('schedule_type') == 'selected' else dict(e, start=max(e['start'], max(today, sat).isoformat())) for e in ranked]
-        cards = [bubble(e, k) for e in ranked[:limit]]
+        cards = [bubble(e, k, today) for e in ranked[:limit]]
         if cards:
             result.append({'type': 'flex', 'altText': LABELS[k], 'contents': {'type': 'carousel', 'contents': cards}})
     return result

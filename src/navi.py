@@ -10,6 +10,8 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
 
+from src.schedule import actual_dates
+
 ROOT = Path(__file__).resolve().parents[1]
 AGENT = 'KodomoWeekendNavi/0.1'
 
@@ -61,12 +63,8 @@ def classify(events, today):
             continue
         def d(k, e=e):
             return date.fromisoformat(e[k]) if e.get(k) else None
-        start, end, bs, be = d('start'), d('end'), d('booking_start'), d('booking_end')
-        weekend = start and start <= sun and (end or start) >= max(today,sat)
-        if e.get('schedule_type') == 'selected':
-            weekend = any(max(today, sat) <= date.fromisoformat(day) <= sun for day in e.get('event_dates', []))
-        elif e.get('schedule_type') == 'unknown' and start != end:
-            weekend = False
+        bs, be = d('booking_start'), d('booking_end')
+        weekend = actual_dates(e, max(today, sat), sun)
         if weekend:
             result['weekend'].append(e)
         if bs and next_mon <= bs <= next_sun:
