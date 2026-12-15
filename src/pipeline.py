@@ -96,10 +96,17 @@ def bubble(e, group):
 
     focus = {'weekend': 'start', 'booking_start': 'booking_start', 'booking_end': 'booking_end', 'urgent': 'booking_end'}[group]
     status = {'open': '受付中', 'not_required': '予約不要', 'upcoming': '受付前'}.get(e.get('status'), '予約状況未確認')
-    return {'type': 'bubble', 'size': 'kilo',
-            'header': {'type': 'box', 'layout': 'vertical', 'backgroundColor': color, 'paddingAll': '12px', 'contents': [line(LABELS[group], color='#FFFFFF', weight='bold'), line(day(focus), 'xl', color='#FFFFFF', weight='bold')]},
-            'body': {'type': 'box', 'layout': 'vertical', 'spacing': 'sm', 'paddingAll': '14px', 'contents': [line(e['title'], 'lg', weight='bold'), line(status, color=color, weight='bold'), line('開催：'+day('start')), line('地域：'+(e.get('city') or '未確認')), line('料金：'+(e.get('price') or '未確認')), line('対象：'+(e.get('age') or '未確認')), line('会場：'+(e.get('venue') or '未確認'))]},
-            'footer': {'type': 'box', 'layout': 'vertical', 'contents': [{'type': 'button', 'style': 'primary', 'color': color, 'height': 'sm', 'action': {'type': 'uri', 'label': '詳細を見る', 'uri': e['source_url']}}]}}
+    details = [line(e['title'], 'sm', weight='bold'), line(status, 'xs', color=color, weight='bold')]
+    if group != 'weekend':
+        details.append(line('開催：'+day('start'), 'xs'))
+    elif e.get('end') and e['end'] != e.get('start'):
+        details.append(line('終了：'+day('end'), 'xs'))
+    for label, key in [('地域', 'city'), ('料金', 'price'), ('対象', 'age'), ('会場', 'venue')]:
+        details.append(line(label+'：'+(e.get(key) or '未確認'), 'xs'))
+    return {'type': 'bubble', 'size': 'micro',
+            'header': {'type': 'box', 'layout': 'vertical', 'backgroundColor': color, 'paddingAll': '8px', 'contents': [line(LABELS[group], 'xs', color='#FFFFFF', weight='bold'), line(day(focus), 'md', color='#FFFFFF', weight='bold')]},
+            'body': {'type': 'box', 'layout': 'vertical', 'spacing': 'xs', 'paddingAll': '8px', 'contents': details},
+            'footer': {'type': 'box', 'layout': 'vertical', 'paddingAll': '6px', 'contents': [line('詳細を見る ›', 'xs', color=color, align='center', weight='bold', action={'type': 'uri', 'label': '詳細を見る', 'uri': e['source_url']})]}}
 
 
 def messages(events, today):

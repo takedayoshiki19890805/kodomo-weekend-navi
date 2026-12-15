@@ -27,3 +27,6 @@ DBのクラウド永続化、詳細ページ探索、情報源80件の検証、�
 
 ## v0.4 デザイン実機テスト
 既存の .env をそのまま使用。`python -m src.delivery --demo --validate` で形式検証し、`python -m src.delivery --demo --send` で自分宛てに架空イベントを送信する。3カテゴリは独立したカルーセル、締切間近は別カード。画像は権利確認前のため未使用。実イベント送信は引き続き無効。OpenAI実通信・情報源審査・リッチメニューは未完了。
+
+## v0.5 コンパクトカード
+microサイズ、余白縮小、日付重複削除、詳細リンクの小型化。従来のLINE検証・送信コマンドを使用。OpenAI接続テストは .env に OPENAI_API_KEY と OPENAI_MODEL を追加し `python -m src.api_check --allow-paid` を実行する（有料、架空データのみ）。実サイト収集は未承認のまま。

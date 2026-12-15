@@ -18,3 +18,14 @@ def test_demo_every_weekday(offset):
         assert all(c['header']['backgroundColor'] == COLORS[group] for c in cards)
         assert all('架空' in c['body']['contents'][0]['text'] for c in cards)
     assert all(len(m['contents']['contents']) >= 3 for m in result[1:4])
+
+
+def test_compact_cards():
+    today = date(2026, 12, 17)
+    result = payload(demo_events(today), today, 'Utest')['messages']
+    for message in result[1:]:
+        for card in message['contents']['contents']:
+            assert card['size'] == 'micro'
+            assert card['body']['paddingAll'] == '8px'
+            assert card['footer']['contents'][0]['action']['type'] == 'uri'
+    assert not any(t['text'].startswith('開催：') for t in result[1]['contents']['contents'][0]['body']['contents'])
