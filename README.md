@@ -15,3 +15,12 @@ python -m src.navi collect
 - `python -m src.pipeline extract --allow-paid --max-pages 3` : .envにOPENAI_API_KEYとOPENAI_MODELを設定した場合のみ有料抽出。変更されたページのみ対象。実API未検証。
 - `python -m src.pipeline preview` : DBから配信候補JSONを生成。
 - 取得許可・robots・詳細ページ構造を個別確認するまで承認しないこと。候補台帳は未検証。LINE送信、年齢別順位、異なるURL間の重複排除、定期実行は未実装。
+
+## v0.3 LINE接続準備
+
+`python -m src.delivery --demo` は架空イベントのJSONを生成するだけです。
+LINE公式アカウントでMessaging APIを有効化し、チャネルアクセストークンと自分のユーザーIDを `.env` に設定してください。`.env` はGitに登録しないこと。
+`python -m src.delivery --demo --validate` はLINE APIのメッセージ検証のみ。
+`python -m src.delivery --demo --send` は自分のLINEに架空イベントを実送信します（配信枠を消費する可能性あり）。公式アカウントを友だち追加してください。
+実イベントの送信は禁止中です。毎週木曜7時のGitHub ActionsはオフラインのデモJSON生成のみで、送信しません。実行時刻は遅延することがあります。
+DBのクラウド永続化、詳細ページ探索、情報源80件の検証、リッチメニューとWebhook、API予算管理は未実装です。
