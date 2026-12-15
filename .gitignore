@@ -10,3 +10,5 @@ __pycache__/
 logs/
 *.db
 *.sqlite3
+
+data/pilot/

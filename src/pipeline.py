@@ -95,10 +95,14 @@ def bubble(e, group):
         return f'{d.month}/{d.day}（{"月火水木金土日"[d.weekday()]}）'
 
     focus = {'weekend': 'start', 'booking_start': 'booking_start', 'booking_end': 'booking_end', 'urgent': 'booking_end'}[group]
-    status = {'open': '受付中', 'not_required': '予約不要', 'upcoming': '受付前'}.get(e.get('status'), '予約状況未確認')
+    status = {'ended': '受付終了', 'open': '受付中', 'not_required': '予約不要', 'upcoming': '受付前'}.get(e.get('status'), '予約状況未確認')
+    if e.get('reservation_type') == 'ticket':
+        status = '整理券あり（詳細確認）'
     details = [line(e['title'], 'sm', weight='bold'), line(status, 'xs', color=color, weight='bold')]
     if group != 'weekend':
         details.append(line('開催：'+day('start'), 'xs'))
+    elif e.get('schedule_type') == 'selected':
+        details.append(line('指定日開催・詳細確認', 'xs'))
     elif e.get('end') and e['end'] != e.get('start'):
         details.append(line('終了：'+day('end'), 'xs'))
     for label, key in [('地域', 'city'), ('料金', 'price'), ('対象', 'age'), ('会場', 'venue')]:
@@ -113,7 +117,13 @@ def messages(events, today):
     groups = classify(events, today)
     result = [{'type': 'text', 'text': 'こども週末ナビ｜おでかけ情報\n' + '\n'.join(f'{LABELS[k]}: {len(groups[k])}件' for k in LIMITS) + f'\n予約受付中: {len(groups["open"])}件'}]
     for k, limit in LIMITS.items():
-        cards = [bubble(e, k) for e in sorted(groups[k], key=rank)[:limit]]
+        ranked = sorted(groups[k], key=rank)
+        if k == 'weekend':
+            from datetime import timedelta
+
+            sat = today - timedelta(days=today.weekday()) + timedelta(days=5)
+            ranked = [dict(e, start=min(d for d in e['event_dates'] if max(today, sat).isoformat() <= d <= (sat + timedelta(days=1)).isoformat())) if e.get('schedule_type') == 'selected' else e for e in ranked]
+        cards = [bubble(e, k) for e in ranked[:limit]]
         if cards:
             result.append({'type': 'flex', 'altText': LABELS[k], 'contents': {'type': 'carousel', 'contents': cards}})
     return result

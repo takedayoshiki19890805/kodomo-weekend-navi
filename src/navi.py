@@ -62,7 +62,12 @@ def classify(events, today):
         def d(k, e=e):
             return date.fromisoformat(e[k]) if e.get(k) else None
         start, end, bs, be = d('start'), d('end'), d('booking_start'), d('booking_end')
-        if start and start <= sun and (end or start) >= max(today,sat):
+        weekend = start and start <= sun and (end or start) >= max(today,sat)
+        if e.get('schedule_type') == 'selected':
+            weekend = any(max(today, sat) <= date.fromisoformat(day) <= sun for day in e.get('event_dates', []))
+        elif e.get('schedule_type') == 'unknown' and start != end:
+            weekend = False
+        if weekend:
             result['weekend'].append(e)
         if bs and next_mon <= bs <= next_sun:
             result['booking_start'].append(e)
