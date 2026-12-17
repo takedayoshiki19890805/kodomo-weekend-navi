@@ -1,5 +1,6 @@
 """Conservative schedule metadata for the pilot."""
 import re
+import unicodedata
 from datetime import date, timedelta
 
 
@@ -45,8 +46,13 @@ def enrich(event, raw):
 
 
 def eligible(event):
-    age = event.get('age') or ''
-    return not bool(re.fullmatch(r'(高校生|中学生|成人|大人)(のみ|限定|以上)?', age.strip()))
+    """0–12歳を対象とし、明示された年齢下限・成人限定を除外する。"""
+    age = unicodedata.normalize('NFKC', event.get('age') or '').strip()
+    if re.search(r'(親子|乳幼児|未就学|小学生|子ども|こども|子供)', age):
+        return True
+    if re.search(r'(?<!\d)(1[3-9]|[2-9]\d)\s*(?:歳|才|さい)(?:以上|から|〜|~|限定|のみ)', age):
+        return False
+    return not bool(re.search(r'^(?:高校生|中学生|成人|大人|シニア|高齢者)(?:のみ|限定|以上|向け|対象)?(?:$|[（(、 ,])', age))
 
 
 def actual_dates(event, first, last):

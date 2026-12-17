@@ -23,7 +23,8 @@ def test_excluded(status):
 def test_carousel_limit():
     events = [normalize({'title': str(i), 'start': '2026-12-19'}, URL) for i in range(20)]
     result = messages(events, date(2026, 12, 17))
-    assert len(result[1]['contents']['contents']) == 10
+    assert len(result[1]['contents']['contents']) == 12
+    assert '20件（12件表示）' in result[0]['text']
 
 
 def test_pending_and_replace():

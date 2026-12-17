@@ -1,0 +1,110 @@
+[
+  {
+    "id": "explicit_year_range",
+    "text": "豊中市　親子科学実験教室\n開催日：2027年1月5日（火）\n募集期間:2026年12月1日～2026年12月25日\n対象：小学生と保護者",
+    "expected": [
+      {
+        "title": "親子科学実験教室",
+        "start": "2027-01-05",
+        "end": "2027-01-05",
+        "booking_start": "2026-12-01",
+        "booking_end": "2026-12-25",
+        "booking_end_kind": "fixed"
+      }
+    ]
+  },
+  {
+    "id": "era_and_short_day",
+    "text": "吹田市 親子工作\n開催：令和9年1月10日（日）\n募集期間：令和8年12月21日（月）9時から25日（金）17時まで\n対象：4歳以上の親子",
+    "expected": [
+      {
+        "title": "親子工作",
+        "start": "2027-01-10",
+        "end": "2027-01-10",
+        "booking_start": "2026-12-21",
+        "booking_end": "2026-12-25",
+        "booking_start_time": "09:00",
+        "booking_end_time": "17:00"
+      }
+    ]
+  },
+  {
+    "id": "capacity",
+    "text": "吹田市 親子陶芸\n開催日：2027年1月10日（日）\n申込：2026年12月21日から定員に達するまで\n対象：親子",
+    "expected": [
+      {
+        "title": "親子陶芸",
+        "start": "2027-01-10",
+        "end": "2027-01-10",
+        "booking_start": "2026-12-21",
+        "booking_end": null,
+        "booking_end_kind": "capacity"
+      }
+    ]
+  },
+  {
+    "id": "deadline_only",
+    "text": "池田市 子ども工作\n開催日：2027年1月10日（日）\n申込：2026年12月25日必着\n対象：小学生",
+    "expected": [
+      {
+        "title": "子ども工作",
+        "start": "2027-01-10",
+        "end": "2027-01-10",
+        "booking_start": null,
+        "booking_end": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "no_booking",
+    "text": "高槻市 親子おはなし会\n開催日：2026年12月19日（土）\n予約不要\n対象：親子",
+    "expected": [
+      {
+        "title": "親子おはなし会",
+        "start": "2026-12-19",
+        "end": "2026-12-19",
+        "booking_start": null,
+        "booking_end": null,
+        "booking_end_kind": "not_applicable"
+      }
+    ]
+  },
+  {
+    "id": "separate_rows",
+    "text": "令和9年1月　茨木市　親子工作\n開催日｜募集期間\n2027年1月10日｜2026年12月21日～2026年12月25日\n2027年1月17日｜2027年1月4日～2027年1月8日\n対象：親子",
+    "expected": [
+      {
+        "title": "親子工作",
+        "start": "2027-01-10",
+        "end": "2027-01-10",
+        "booking_start": "2026-12-21",
+        "booking_end": "2026-12-25"
+      },
+      {
+        "title": "親子工作",
+        "start": "2027-01-17",
+        "end": "2027-01-17",
+        "booking_start": "2027-01-04",
+        "booking_end": "2027-01-08"
+      }
+    ]
+  },
+  {
+    "id": "relative",
+    "text": "吹田市 親子自然観察\n開催日：2027年1月10日（日）\n開催日の7日前から受付\n対象：親子",
+    "expected": [
+      {
+        "title": "親子自然観察",
+        "start": "2027-01-10",
+        "end": "2027-01-10",
+        "booking_start": "2027-01-03",
+        "booking_end": null
+      }
+    ]
+  },
+  {
+    "id": "adult_only",
+    "text": "豊中市 成人限定講演会\n開催日：2027年1月10日（日）\n対象：18歳以上\n申込：2026年12月21日～2026年12月25日",
+    "expected": []
+  }
+]

@@ -57,25 +57,26 @@ def classify(events, today):
     monday = today - timedelta(days=today.weekday())
     sat, sun = monday + timedelta(days=5), monday + timedelta(days=6)
     next_mon, next_sun = monday + timedelta(days=7), monday + timedelta(days=13)
-    result = {k: [] for k in ('weekend','booking_start','booking_end','urgent','open')}
+    result = {k: [] for k in ('weekend','booking_start','booking_end','urgent','open','booking_soon')}
     for e in events:
-        if e.get('status') in ('cancelled','full','ended'):
+        if e.get('event_status') == 'cancelled' or e.get('status') in ('cancelled', 'full') or (e.get('end') and e['end'] < today.isoformat()):
             continue
         def d(k, e=e):
             return date.fromisoformat(e[k]) if e.get(k) else None
         bs, be = d('booking_start'), d('booking_end')
         weekend = actual_dates(e, max(today, sat), sun)
-        if weekend:
+        if weekend and e.get('status') != 'ended':
             result['weekend'].append(e)
-        if bs and next_mon <= bs <= next_sun:
+        if bs and today <= bs <= sun and e.get('status') == 'upcoming':
+            result['booking_soon'].append(e)
+        if e.get('status') != 'ended' and bs and next_mon <= bs <= next_sun:
             result['booking_start'].append(e)
-        if be and next_mon <= be <= next_sun:
+        if e.get('status') != 'ended' and be and next_mon <= be <= next_sun:
             result['booking_end'].append(e)
-        if e.get('status') == 'open':
-            if be and today <= be <= sun:
-                result['urgent'].append(e)
-            if (not bs or bs <= today) and (not be or today <= be):
-                result['open'].append(e)
+        if be and today <= be <= sun and e.get('status') != 'ended':
+            result['urgent'].append(e)
+        if e.get('status') == 'open' and (not bs or bs <= today) and (not be or today <= be):
+            result['open'].append(e)
     return result
 
 

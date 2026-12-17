@@ -8,24 +8,29 @@ from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
 
-from src.crawl import booking_status, detail_url
+from src.booking import booking_status
+from src.crawl import detail_url
 from src.delivery import send
 from src.navi import classify
 from src.pipeline import ROOT, messages
+from src.quality import correct, relevant
 from src.schedule import eligible
 
 
-def prepare(events, today):
+def prepare(events, today, now=None, url_check=detail_url):
     clean = []
     for original in events:
-        if not detail_url(original['source_url']) or not eligible(original):
+        if not url_check(original['source_url']) or not eligible(original) or not relevant(original):
             continue
-        e = dict(original)
-        e['status'] = booking_status(e, today)
+        e = dict(original) if original.get('quality_state') == 'verified' else correct(original)
+        e['status'] = booking_status(e, now or today)
+        e['booking_status'] = e['status']
         if (
-            e.get('schedule_type') == 'selected'
+            e.get('quality_state') != 'verified'
+            and e.get('schedule_type') == 'selected'
             and e.get('start') != e.get('end')
             and set(e.get('event_dates', [])) == {e.get('start'), e.get('end')}
+            and (datetime.fromisoformat(e['end']) - datetime.fromisoformat(e['start'])).days > 1
         ):
             e['schedule_type'] = 'unknown'
         clean.append(e)
@@ -43,12 +48,23 @@ def main():
     mode.add_argument('--validate', action='store_true')
     mode.add_argument('--send', action='store_true')
     p.add_argument('--reviewed', help='Exact preview SHA256 after reviewing messages')
+    p.add_argument('--multi', action='store_true')
     args = p.parse_args()
     load_dotenv(ROOT / '.env')
-    today = datetime.now(ZoneInfo('Asia/Tokyo')).date()
+    now = datetime.now(ZoneInfo('Asia/Tokyo'))
+    today = now.date()
     folder = ROOT / 'data/pilot'
     source = folder / 'crawl-events.json'
-    events = prepare(json.loads(source.read_text()), today)
+    url_check = detail_url
+    if args.multi:
+        from src.multi_crawl import allowed, sources
+        source = folder / 'multi-events.json'
+        registry = [s for s in sources() if s['approved']]
+
+        def url_check(url):
+            return any(allowed(url, s) for s in registry)
+
+    events = prepare(json.loads(source.read_text()), today, now, url_check)
     result = messages(events, today)
     if len(result) < 2:
         p.error('No event cards available')

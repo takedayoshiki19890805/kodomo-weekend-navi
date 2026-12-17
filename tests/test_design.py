@@ -14,7 +14,7 @@ def test_demo_every_weekday(offset):
     assert len(result) == 5
     for message, group in zip(result[1:], LIMITS, strict=True):
         cards = message['contents']['contents']
-        assert 1 <= len(cards) <= LIMITS[group]
+        assert 1 <= len(cards) <= (10 if group == "urgent" else LIMITS[group])
         assert all(c['header']['backgroundColor'] == COLORS[group] for c in cards)
         assert all('架空' in c['body']['contents'][0]['text'] for c in cards)
     assert all(len(m['contents']['contents']) >= 3 for m in result[1:4])

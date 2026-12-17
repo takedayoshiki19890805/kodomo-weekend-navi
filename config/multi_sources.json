@@ -1,0 +1,384 @@
+[
+  {
+    "name": "茨木市",
+    "region": "hokusetsu",
+    "url": "https://www.city.ibaraki.osaka.jp/event/index.html",
+    "approved": false,
+    "id": "ibaraki",
+    "detail_pattern": "",
+    "city": null
+  },
+  {
+    "name": "高槻市",
+    "region": "hokusetsu",
+    "url": "https://www.city.takatsuki.osaka.jp/calendar/",
+    "approved": false,
+    "id": "takatsuki",
+    "detail_pattern": "",
+    "city": null
+  },
+  {
+    "name": "万博記念公園",
+    "region": "hokusetsu",
+    "url": "https://www.expo70-park.jp/events/during-events/",
+    "approved": false,
+    "id": "expo",
+    "detail_pattern": "/event/\\d+/",
+    "city": "吹田市"
+  },
+  {
+    "name": "安満遺跡公園",
+    "region": "hokusetsu",
+    "url": "https://www.seibu-la.co.jp/park/ama-sitepark/event/",
+    "approved": false,
+    "id": "ama",
+    "detail_pattern": "/park/ama-sitepark/event/[^/]+/",
+    "city": "高槻市",
+    "scope": "/park/ama-sitepark/"
+  },
+  {
+    "name": "吹田市立図書館",
+    "region": "hokusetsu",
+    "url": "https://www.lib.suita.osaka.jp/",
+    "approved": false,
+    "id": "suita-library",
+    "detail_pattern": "",
+    "city": null
+  },
+  {
+    "name": "豊中市",
+    "url": "https://www.city.toyonaka.osaka.jp/event/",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "toyonaka",
+    "detail_pattern": "",
+    "city": null
+  },
+  {
+    "name": "吹田市",
+    "url": "https://www.city.suita.osaka.jp/event_calendar.html",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "suita",
+    "detail_pattern": "",
+    "city": null
+  },
+  {
+    "name": "豊中市立図書館",
+    "url": "https://www.lib.toyonaka.osaka.jp/",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "toyonaka-library",
+    "detail_pattern": "",
+    "city": null
+  },
+  {
+    "name": "ニフレル",
+    "url": "https://www.nifrel.jp/eventnews/",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "nifrel",
+    "detail_pattern": "/eventnews/\\d{4}/\\d{2}/[^/]+\\.html",
+    "city": "吹田市"
+  },
+  {
+    "name": "EXPOCITY",
+    "url": "https://mitsui-shopping-park.com/lalaport/expocity/event/index.html",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "expocity",
+    "detail_pattern": "/lalaport/expocity/event/\\d+\\.html",
+    "city": "吹田市",
+    "scope": "/lalaport/expocity/"
+  },
+  {
+    "name": "イオン茨木",
+    "url": "https://www.aeon.jp/sc/ibaraki/event/",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "aeon-ibaraki",
+    "detail_pattern": "",
+    "city": "茨木市",
+    "scope": "/sc/ibaraki/"
+  },
+  {
+    "name": "みのおキューズモール",
+    "url": "https://qs-mall.jp/minoh/event/",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "minoh-qs",
+    "detail_pattern": "",
+    "city": "箕面市",
+    "scope": "/minoh/"
+  },
+  {
+    "name": "ABCウェルビー",
+    "url": "https://abc-housing.asahi.co.jp/kinki/campaign/minoh/",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "abc-minoh",
+    "detail_pattern": "",
+    "city": "箕面市",
+    "scope": "/kinki/campaign/minoh/"
+  },
+  {
+    "name": "万博自然観察学習館",
+    "region": "hokusetsu",
+    "url": "https://www.expo70-park.jp/facility/watchlearn/nature-01/moricara_event_info/",
+    "approved": false,
+    "id": "expo-moricara",
+    "detail_pattern": "",
+    "city": "吹田市",
+    "scope": null
+  },
+  {
+    "name": "安満遺跡公園カレンダー",
+    "region": "hokusetsu",
+    "url": "https://www.seibu-la.co.jp/park/ama-sitepark/calendar/",
+    "approved": false,
+    "id": "ama-calendar",
+    "detail_pattern": "",
+    "city": "高槻市",
+    "scope": "/park/ama-sitepark/"
+  },
+  {
+    "name": "茨木市子育てイベント",
+    "region": "hokusetsu",
+    "url": "https://www.city.ibaraki.osaka.jp/kikou/kodomoikusei/kosodates/eventkouza/index.html",
+    "approved": false,
+    "id": "ibaraki-child",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "豊中市こどもイベント",
+    "region": "hokusetsu",
+    "url": "https://www.city.toyonaka.osaka.jp/event/kodomo/index.html",
+    "approved": false,
+    "id": "toyonaka-child",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "豊中市立図書館おはなし会",
+    "region": "hokusetsu",
+    "url": "https://www.lib.toyonaka.osaka.jp/kids_room/web/ohanashi.html",
+    "approved": false,
+    "id": "toyonaka-library-kids",
+    "detail_pattern": "",
+    "city": "豊中市",
+    "scope": null
+  },
+  {
+    "name": "吹田市立図書館こどものページ",
+    "region": "hokusetsu",
+    "url": "https://www.lib.suita.osaka.jp/kids/index.html",
+    "approved": false,
+    "id": "suita-library-kids",
+    "detail_pattern": "",
+    "city": "吹田市",
+    "scope": null
+  },
+  {
+    "name": "摂津市",
+    "region": "hokusetsu",
+    "url": "https://www.city.settsu.osaka.jp/eventichiran/index.html",
+    "approved": false,
+    "id": "settsu",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "池田市",
+    "region": "hokusetsu",
+    "url": "https://www.city.ikeda.osaka.jp/event/index.html",
+    "approved": false,
+    "id": "ikeda",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "箕面市",
+    "region": "hokusetsu",
+    "url": "https://www.city.minoh.lg.jp/library/annai/annnai8.html",
+    "approved": false,
+    "id": "minoh",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "島本町",
+    "region": "hokusetsu",
+    "url": "https://www.town.shimamoto.lg.jp/calendar/index.php",
+    "approved": false,
+    "id": "shimamoto",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "豊能町",
+    "region": "hokusetsu",
+    "url": "https://www.town.toyono.osaka.jp/cal.php",
+    "approved": false,
+    "id": "toyono",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "能勢町",
+    "region": "hokusetsu",
+    "url": "https://www.town.nose.osaka.jp/calendar.html",
+    "approved": false,
+    "id": "nose",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "箕面公園",
+    "region": "hokusetsu",
+    "url": "https://www.mino-park.jp/event/",
+    "approved": false,
+    "id": "minopark",
+    "detail_pattern": "",
+    "city": "箕面市",
+    "scope": null
+  },
+  {
+    "name": "せんちゅうパル",
+    "region": "hokusetsu",
+    "url": "https://www.senrichuou.com/event/",
+    "approved": false,
+    "id": "senrichuou",
+    "detail_pattern": "",
+    "city": "豊中市",
+    "scope": null
+  },
+  {
+    "name": "高槻阪急スクエア",
+    "region": "hokusetsu",
+    "url": "https://website.hankyu-dept.co.jp/takatsuki/event/",
+    "approved": false,
+    "id": "takatsuki-hankyu",
+    "detail_pattern": "",
+    "city": "高槻市",
+    "scope": "/takatsuki/"
+  },
+  {
+    "name": "大阪モノレール",
+    "region": "hokusetsu",
+    "url": "https://www.osaka-monorail.co.jp/info/event",
+    "approved": false,
+    "id": "monorail",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "市報すいた",
+    "region": "hokusetsu",
+    "url": "https://www.city.suita.osaka.jp/shisei/1018880/1018881/index.html",
+    "approved": false,
+    "id": "suita-news",
+    "detail_pattern": "",
+    "city": null,
+    "newsletter": true
+  },
+  {
+    "name": "たかつきDAYS",
+    "region": "hokusetsu",
+    "url": "https://www.city.takatsuki.osaka.jp/site/takatsukidays/",
+    "approved": false,
+    "id": "takatsuki-news",
+    "detail_pattern": "",
+    "city": null,
+    "newsletter": true
+  },
+  {
+    "name": "広報いばらき",
+    "region": "hokusetsu",
+    "url": "https://www.city.ibaraki.osaka.jp/kikou/kikaku/machimiryoku/menu/kohoibaraki/49934.html",
+    "approved": false,
+    "id": "ibaraki-news",
+    "detail_pattern": "",
+    "city": null,
+    "newsletter": true
+  },
+  {
+    "name": "茨木市立図書館イベント案内",
+    "region": "hokusetsu",
+    "url": "https://www.city.ibaraki.osaka.jp/kikou/kyoikuiinkaikyoikusoumu/cyuotosyokan/ibentojouhou/index.html",
+    "approved": false,
+    "id": "ibaraki-library-events",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "島本町立図書館",
+    "region": "hokusetsu",
+    "url": "https://www.town.shimamoto.lg.jp/site/library/",
+    "approved": false,
+    "id": "shimamoto-library",
+    "detail_pattern": "",
+    "city": null,
+    "scope": null
+  },
+  {
+    "name": "豊能町立ユーベルホール 催し情報",
+    "url": "https://www.town.toyono.osaka.jp/jubel-hall/event/",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "toyono-jubel",
+    "detail_pattern": "",
+    "city": "豊能町",
+    "scope": "/jubel-hall/"
+  },
+  {
+    "name": "能勢町子育て支援センター",
+    "url": "https://www.town.nose.osaka.jp/soshiki/shiencenter/index.html",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "nose-child-center",
+    "detail_pattern": "",
+    "city": "能勢町",
+    "scope": "/soshiki/shiencenter/"
+  },
+  {
+    "name": "島本町園庭開放等の地域子育て支援",
+    "url": "https://www.town.shimamoto.lg.jp/life/2/17/71/",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "shimamoto-garden",
+    "detail_pattern": "",
+    "city": "島本町",
+    "scope": "/"
+  },
+  {
+    "name": "摂津市民図書館・鳥飼図書センター",
+    "url": "https://settsu-library.jp/calendar.html",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "settsu-library",
+    "detail_pattern": "",
+    "city": "摂津市",
+    "scope": "/"
+  },
+  {
+    "name": "摂津市イベントナビ（市公式紹介・主催者投稿）",
+    "url": "https://www.settsu-eventnavi.com/app/events",
+    "region": "hokusetsu",
+    "approved": false,
+    "id": "settsu-eventnavi",
+    "detail_pattern": "",
+    "city": "摂津市",
+    "scope": "/app/events"
+  }
+]
